@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7, #ff9a9e);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .screen {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    max-width: 90%;
+    z-index: 2;
+  }
+  .screen.active { display: block; animation: fadeIn 1s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h1 {
+    font-size: 2.3em;
+    color: #6b1e2b;
+    text-shadow: 1px 1px 3px rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+  p.sub {
+    font-size: 1.2em;
+    color: #7a2e3d;
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+  .heart {
+    color: #e63950;
+    font-size: 1.5em;
+    animation: pulse 1.2s infinite;
+    display: inline-block;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+  button {
+    background: #a4133c;
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    font-size: 1.1em;
+    border-radius: 40px;
+    cursor: pointer;
+    margin: 10px;
+    box-shadow: 0 4px 15px rgba(164,19,60,0.4);
+    transition: transform 0.2s, background 0.3s;
+  }
+  button:hover { transform: scale(1.08); background: #800f2f; }
+  #noBtn {
+    background: #ccc;
+    color: #555;
+    position: relative;
+  }
+  #noBtn.moved { position: fixed; }
+  .final-msg {
+    font-size: 2em;
+    color: #a4133c;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+  .floating-hearts span {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.5em;
+    animation: floatUp linear infinite;
+    z-index: 1;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- Screen 1 -->
+<div class="screen active" id="screen1">
+  <h1>Hey Nammu 💌</h1>
+  <p class="sub">I have something to tell you...</p>
+  <button onclick="showScreen('screen2')">Continue</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="screen2">
+  <h1>I'm really sorry 💔</h1>
+  <p class="sub">
+    I'm sorry for what I did, and for misunderstanding things the way I did.<br><br>
+    I miss you being your normal self with me, talking to me like before.<br>
+    I promise I won't do it again.
+  </p>
+  <button onclick="showScreen('screen3')">Continue</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="screen3">
+  <h1>Did you accept my sorry? <span class="heart">❤</span></h1>
+  <div>
+    <button id="yesBtn" onclick="showScreen('screen4')">Yes</button>
+    <button id="noBtn" onmouseover="dodge()">No</button>
+  </div>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen" id="screen4">
+  <h1>Yaaa! 🎉</h1>
+  <p class="final-msg">You accepted my sorry ❤</p>
+  <p class="sub">Now please become normal and talk to me like before.</p>
+  <p class="final-msg">Love you soo much 💕<br>Vivek and Namrata forever and always</p>
+</div>
+
+<script>
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // No button dodges the cursor
+  function dodge() {
+    const btn = document.getElementById('noBtn');
+    btn.classList.add('moved');
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+  }
+
+  // Floating hearts background
+  function createHeart() {
+    const container = document.getElementById('floatingHearts');
+    const heart = document.createElement('span');
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    heart.style.fontSize = (14 + Math.random() * 20) + 'px';
+    container.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+  setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
